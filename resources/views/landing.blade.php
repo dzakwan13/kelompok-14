@@ -3,7 +3,7 @@
 @section('content')
 <header class="sticky top-0 z-30 border-b border-blue-100/70 glass">
   <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-    <a href="{{ route('home') }}" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">≋</span>FanIoT</a>
+    <a href="{{ route('home') }}" class="flex items-center gap-3 text-2xl font-extrabold"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">≋</span>StayCool</a>
     <div class="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex"><a href="#fitur" class="hover:text-blue-600">Fitur</a><a href="#cara-kerja" class="hover:text-blue-600">Cara Kerja</a><a href="#tentang" class="hover:text-blue-600">Tentang</a></div>
     <div class="flex gap-2"><a href="{{ route('login') }}" class="rounded-xl px-4 py-2 font-semibold text-blue-700 hover:bg-blue-50">Masuk</a><a href="{{ route('register') }}" class="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">Mulai</a></div>
   </nav>

@@ -19,5 +19,7 @@
 <body>
 @yield('content')
 @stack('scripts')
+
+@vite('resources/js/app.js')
 </body>
 </html>
