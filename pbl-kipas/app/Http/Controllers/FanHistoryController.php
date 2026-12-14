@@ -9,7 +9,10 @@ class FanHistoryController extends Controller
 {
     public function index(): View
     {
-        $histories = FanHistory::with('fan')
+        $histories = FanHistory::whereHas('fan', function ($query) {
+            $query->where('user_id', auth()->id());
+        })
+            ->with('fan')
             ->latest()
             ->paginate(10);
 

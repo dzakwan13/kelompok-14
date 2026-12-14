@@ -13,7 +13,10 @@ class FanController extends Controller
 {
     public function index(): View
     {
-        $fans = Fan::with('setting')->get();
+        $fans = auth()->user()
+            ->fans()
+            ->with('setting')
+            ->get();
 
         return view('fans.index', compact('fans'));
     }
@@ -65,6 +68,7 @@ class FanController extends Controller
             $manualSpeed
         ) {
             $fan = Fan::create([
+                'user_id' => auth()->id(),
                 'name' => $validated['name'],
                 'device_id' => $validated['device_id'],
                 'status' => $manualSpeed > 0 ? 'Menyala' : 'Mati',
@@ -94,6 +98,8 @@ class FanController extends Controller
 
     public function edit(Fan $fan): View
     {
+        $fan = auth()->user()->fans()->findOrFail($fan->id);
+
         $fan->load('setting.speedRules');
 
         return view('fans.edit', compact('fan'));
@@ -101,6 +107,8 @@ class FanController extends Controller
 
     public function update(Request $request, Fan $fan): RedirectResponse
     {
+        $fan = auth()->user()->fans()->findOrFail($fan->id);
+
         // Validasi informasi dasar
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -175,6 +183,8 @@ class FanController extends Controller
 
     public function destroy(Fan $fan): RedirectResponse
     {
+        $fan = auth()->user()->fans()->findOrFail($fan->id);
+
         $fan->delete();
 
         return redirect()
@@ -184,6 +194,8 @@ class FanController extends Controller
 
     public function show(Fan $fan): View
     {
+        $fan = auth()->user()->fans()->findOrFail($fan->id);
+        
         $fan->load('setting.speedRules');
 
         return view('fans.show', compact('fan'));

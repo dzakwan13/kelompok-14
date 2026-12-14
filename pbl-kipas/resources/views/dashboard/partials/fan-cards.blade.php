@@ -1,4 +1,3 @@
-
 <div class="fan-grid">
     @forelse ($fans as $fan)
         <div class="fan-card"

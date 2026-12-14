@@ -55,10 +55,13 @@
                     Profil Pengguna
                 </a>
 
-                <a href="#" class="menu-item">
-                    <span>↪</span>
-                    Keluar
-                </a>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="menu-item">
+                        <span>↪</span>
+                        Keluar
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -72,8 +75,10 @@
                 </div>
 
                 <div class="user-info">
-                    <div class="user-avatar">U</div>
-                    <span>Pengguna</span>
+                    <div class="user-avatar">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                    <span>{{ auth()->user()->name }}</span>
                 </div>
             </header>
 

@@ -2,18 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Fan;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function index(): View
     {
-        $fans = Fan::with('setting')->get();
+        $user = auth()->user();
 
-        $totalFans = Fan::count();
+        $fans = $user->fans()
+            ->with('setting')
+            ->get();
 
-        $runningFans = Fan::where('status', 'Menyala')->count();
+        $totalFans = $fans->count();
+
+        $runningFans = $fans->where('status', 'Menyala')->count();
 
         $offFans = $totalFans - $runningFans;
 
