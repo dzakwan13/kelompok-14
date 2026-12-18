@@ -108,8 +108,8 @@
                                     <input
                                         type="range"
                                         class="temperature-slider"
-                                        min="20"
-                                        max="45"
+                                        min="25"
+                                        max="40"
                                         step="0.1"
                                         value="{{ $rule['temperature_threshold'] }}"
                                         style="flex: 1;"
@@ -119,8 +119,8 @@
                                         type="number"
                                         class="temperature-number"
                                         name="rules[{{ $index }}][temperature_threshold]"
-                                        min="20"
-                                        max="45"
+                                        min="25"
+                                        max="40"
                                         step="0.1"
                                         value="{{ $rule['temperature_threshold'] }}"
                                         style="width: 85px;"
@@ -232,10 +232,10 @@
                     if (number.value !== '') {
                         const value = Number(number.value);
 
-                        if (value < 20) {
-                            message = 'Suhu minimal adalah 20°C.';
-                        } else if (value > 45) {
-                            message = 'Suhu maksimal adalah 45°C.';
+                        if (value < 25) {
+                            message = 'Suhu minimal adalah 25°C.';
+                        } else if (value > 40) {
+                            message = 'Suhu maksimal adalah 40°C.';
                         }
                     }
 
@@ -329,8 +329,8 @@
                                 <input
                                     type="range"
                                     class="temperature-slider"
-                                    min="20"
-                                    max="45"
+                                    min="25"
+                                    max="40"
                                     step="0.1"
                                     value="35"
                                     style="flex: 1;"
@@ -340,8 +340,8 @@
                                     type="number"
                                     class="temperature-number"
                                     name="rules[${index}][temperature_threshold]"
-                                    min="20"
-                                    max="45"
+                                    min="25"
+                                    max="40"
                                     step="0.1"
                                     value="35"
                                     style="width: 85px;"
